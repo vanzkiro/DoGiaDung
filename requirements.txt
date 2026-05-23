@@ -1,0 +1,21 @@
+# ============================================================
+# DoiGiaDungApp — Danh sách thư viện cần cài
+# Cài đặt: pip install -r requirements.txt
+# ============================================================
+
+# Giao diện Desktop (GUI)
+PyQt6>=6.5.0
+
+# Phân tích & xử lý dữ liệu báo cáo
+pandas>=2.0.0
+
+# Vẽ biểu đồ (nhúng vào PyQt6 qua matplotlib-backend-qtagg)
+matplotlib>=3.7.0
+
+# ── Công cụ phát triển (không bắt buộc khi chạy ứng dụng) ──
+
+# Đóng gói thành file .exe
+# pyinstaller>=5.13.0
+
+# Chạy kiểm thử tự động
+# pytest>=7.4.0

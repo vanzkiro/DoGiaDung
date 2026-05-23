@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SupplierForm</class>
+ <widget class="QDialog" name="SupplierForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>440</width>
+    <height>360</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Thêm / Sửa Nhà Cung Cấp</string>
+  </property>
+  <property name="minimumWidth">
+   <number>440</number>
+  </property>
+
+  <layout class="QFormLayout" name="formLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="contentsMargins">
+    <number>20</number>
+    <number>20</number>
+    <number>20</number>
+    <number>20</number>
+   </property>
+
+   <!-- Mã NCC -->
+   <item row="0" column="0">
+    <widget class="QLabel" name="lbl_code">
+     <property name="text">
+      <string>Mã NCC *</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QLineEdit" name="txt_code">
+     <property name="placeholderText">
+      <string>VD: NCC001</string>
+     </property>
+     <property name="maxLength">
+      <number>20</number>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Tên NCC -->
+   <item row="1" column="0">
+    <widget class="QLabel" name="lbl_name">
+     <property name="text">
+      <string>Tên NCC *</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QLineEdit" name="txt_name">
+     <property name="placeholderText">
+      <string>Nhập tên nhà cung cấp...</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- SĐT -->
+   <item row="2" column="0">
+    <widget class="QLabel" name="lbl_phone">
+     <property name="text">
+      <string>SĐT</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QLineEdit" name="txt_phone">
+     <property name="placeholderText">
+      <string>VD: 0912345678</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Email -->
+   <item row="3" column="0">
+    <widget class="QLabel" name="lbl_email">
+     <property name="text">
+      <string>Email</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="QLineEdit" name="txt_email">
+     <property name="placeholderText">
+      <string>contact@supplier.com</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Địa chỉ -->
+   <item row="4" column="0">
+    <widget class="QLabel" name="lbl_address">
+     <property name="text">
+      <string>Địa chỉ</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="QLineEdit" name="txt_address">
+     <property name="placeholderText">
+      <string>Địa chỉ nhà cung cấp...</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Ghi chú -->
+   <item row="5" column="0">
+    <widget class="QLabel" name="lbl_note">
+     <property name="text">
+      <string>Ghi chú</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="1">
+    <widget class="QLineEdit" name="txt_note">
+     <property name="placeholderText">
+      <string>Điều khoản, ghi chú hợp tác...</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Nhãn lỗi -->
+   <item row="6" column="0" colspan="2">
+    <widget class="QLabel" name="lbl_err">
+     <property name="text">
+      <string/>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #E74C3C; font-size: 12px; font-weight: 500;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Nút -->
+   <item row="7" column="0" colspan="2">
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <widget class="QPushButton" name="btn_save">
+       <property name="text">
+        <string>💾 Lưu</string>
+       </property>
+       <property name="minimumWidth">
+        <number>100</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_cancel">
+       <property name="text">
+        <string>Hủy</string>
+       </property>
+       <property name="minimumWidth">
+        <number>80</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btn_cancel</sender>
+   <signal>clicked()</signal>
+   <receiver>SupplierForm</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

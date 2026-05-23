@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>WarrantyLookupDialog</class>
+ <widget class="QDialog" name="WarrantyLookupDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>860</width><height>520</height></rect>
+  </property>
+  <property name="windowTitle"><string>🛡️ Tra cứu bảo hành</string></property>
+  <property name="minimumSize"><size><width>860</width><height>520</height></size></property>
+
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="contentsMargins"><number>14</number><number>14</number><number>14</number><number>14</number></property>
+
+   <!-- Tiêu đề -->
+   <item>
+    <widget class="QLabel" name="lbl_title">
+     <property name="text"><string>🛡️  TRA CỨU BẢO HÀNH SẢN PHẨM</string></property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 16px; font-weight: bold; color: #1A5276;
+        padding: 8px 12px; background: #D6EAF8;
+        border-radius: 6px; border-left: 4px solid #2E86C1;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Hàng tìm kiếm -->
+   <item>
+    <layout class="QHBoxLayout" name="searchRow">
+     <property name="spacing"><number>8</number></property>
+     <item>
+      <widget class="QLineEdit" name="txt_search">
+       <property name="placeholderText">
+        <string>🔍  Nhập mã đơn hàng (HD...), số điện thoại KH, hoặc tên sản phẩm...</string>
+       </property>
+       <property name="minimumHeight"><number>38</number></property>
+       <property name="styleSheet">
+        <string notr="true">font-size: 13px; padding: 4px 8px; border-radius: 5px; border: 1px solid #AED6F1;</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_search">
+       <property name="text"><string>🔍  Tra cứu</string></property>
+       <property name="minimumHeight"><number>38</number></property>
+       <property name="minimumWidth"><number>110</number></property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton { background-color: #2E86C1; color: white; font-weight: bold;
+          padding: 0 20px; border-radius: 5px; border: none; font-size: 13px; }
+        QPushButton:hover { background-color: #3498DB; }</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_clear">
+       <property name="text"><string>Xóa</string></property>
+       <property name="minimumHeight"><number>38</number></property>
+       <property name="maximumWidth"><number>70</number></property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton { background-color: #ECF0F1; color: #555; padding: 0 12px;
+          border-radius: 5px; border: 1px solid #BDC3C7; }
+        QPushButton:hover { background-color: #D5D8DC; }</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- Gợi ý -->
+   <item>
+    <widget class="QLabel" name="lbl_hint">
+     <property name="text">
+      <string>💡  Ví dụ: nhập SĐT '0901234567' để xem tất cả sản phẩm khách đã mua và tình trạng bảo hành</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #7F8C8D; font-size: 11px; font-style: italic;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Bảng kết quả: 9 cột khớp code -->
+   <item>
+    <widget class="QTableWidget" name="result_table">
+     <property name="columnCount"><number>9</number></property>
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <attribute name="horizontalHeaderLabel"><string>Mã ĐH</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Ngày mua</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Khách hàng</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>SĐT</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Sản phẩm</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>SL</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Bảo hành (tháng)</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Hết hạn bảo hành</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Tình trạng</string></attribute>
+     <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+    </widget>
+   </item>
+
+   <!-- Bottom: đếm kết quả + nút đóng -->
+   <item>
+    <layout class="QHBoxLayout" name="bottomRow">
+     <item>
+      <widget class="QLabel" name="lbl_result_count">
+       <property name="text"><string></string></property>
+       <property name="styleSheet">
+        <string notr="true">color: #2E86C1; font-weight: bold; font-size: 12px;</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacerBottom">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_close">
+       <property name="text"><string>Đóng</string></property>
+       <property name="minimumHeight"><number>34</number></property>
+       <property name="minimumWidth"><number>80</number></property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton { padding: 0 24px; border: 1px solid #BDC3C7; border-radius: 5px; }
+        QPushButton:hover { background-color: #ECF0F1; }</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btn_close</sender><signal>clicked()</signal>
+   <receiver>WarrantyLookupDialog</receiver><slot>accept()</slot>
+  </connection>
+ </connections>
+</ui>

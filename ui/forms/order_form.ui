@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OrderFormDialog</class>
+ <widget class="QDialog" name="OrderFormDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Tạo / Sửa Đơn Hàng</string>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1100</width>
+    <height>700</height>
+   </size>
+  </property>
+
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="contentsMargins">
+    <number>12</number>
+    <number>12</number>
+    <number>12</number>
+    <number>12</number>
+   </property>
+
+   <!-- Nhóm khách hàng -->
+   <item>
+    <widget class="QGroupBox" name="groupCustomer">
+     <property name="title">
+      <string>Khách hàng</string>
+     </property>
+     <layout class="QVBoxLayout" name="customerGroupLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="contentsMargins">
+       <number>10</number>
+       <number>8</number>
+       <number>10</number>
+       <number>8</number>
+      </property>
+
+      <!-- Hàng 1: Tìm SĐT + info label + nút -->
+      <item>
+       <layout class="QHBoxLayout" name="customerRow1">
+        <item>
+         <widget class="QLabel" name="lbl_phone_search">
+          <property name="text">
+           <string>Tìm SĐT:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="txt_phone_search">
+          <property name="placeholderText">
+           <string>Nhập số điện thoại để tìm...</string>
+          </property>
+          <property name="minimumWidth">
+           <number>220</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_customer_info">
+          <property name="text">
+           <string>— Khách lẻ (chưa chọn) —</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">color: #7F8C8D; font-style: italic; padding: 6px 10px; background: #F8F9FA; border-radius: 5px; border: 1px solid #DEE2E6;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_new_customer">
+          <property name="text">
+           <string>Tạo khách hàng mới</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_clear_customer">
+          <property name="text">
+           <string>Xóa</string>
+          </property>
+          <property name="maximumWidth">
+           <number>70</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+
+      <!-- Hàng 2: Ghi chú -->
+      <item>
+       <layout class="QHBoxLayout" name="noteRow">
+        <item>
+         <widget class="QLabel" name="lbl_note">
+          <property name="text">
+           <string>Ghi chú:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="txt_note">
+          <property name="placeholderText">
+           <string>Ghi chú đơn hàng (tùy chọn)</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Splitter: Trái = Sản phẩm | Phải = Giỏ hàng -->
+   <item>
+    <widget class="QSplitter" name="splitter">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+
+     <!-- Panel trái: Danh sách sản phẩm -->
+     <widget class="QWidget" name="panelProducts">
+      <layout class="QVBoxLayout" name="productsLayout">
+       <property name="contentsMargins">
+        <number>0</number>
+        <number>0</number>
+        <number>4</number>
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lbl_product_list">
+         <property name="text">
+          <string>Danh sách sản phẩm:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="txt_search_product">
+         <property name="placeholderText">
+          <string>Tìm theo tên hoặc mã SP...</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="lst_products">
+         <property name="columnCount">
+          <number>3</number>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <attribute name="horizontalHeaderLabel">
+          <string>Mã</string>
+         </attribute>
+         <attribute name="horizontalHeaderLabel">
+          <string>Tên sản phẩm</string>
+         </attribute>
+         <attribute name="horizontalHeaderLabel">
+          <string>Giá bán</string>
+         </attribute>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="qtyRow">
+         <item>
+          <widget class="QLabel" name="lbl_qty">
+           <property name="text">
+            <string>Số lượng:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="spin_qty">
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>9999</number>
+           </property>
+           <property name="value">
+            <number>1</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacerQty">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_add_to_cart">
+           <property name="text">
+            <string>➕ Thêm vào đơn</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- Panel phải: Giỏ hàng -->
+     <widget class="QWidget" name="panelCart">
+      <layout class="QVBoxLayout" name="cartLayout">
+       <property name="contentsMargins">
+        <number>4</number>
+        <number>0</number>
+        <number>0</number>
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lbl_cart_title">
+         <property name="text">
+          <string>Đơn hàng hiện tại:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tbl_cart">
+         <property name="columnCount">
+          <number>5</number>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <attribute name="horizontalHeaderLabel">
+          <string>Sản phẩm</string>
+         </attribute>
+         <attribute name="horizontalHeaderLabel">
+          <string>SL</string>
+         </attribute>
+         <attribute name="horizontalHeaderLabel">
+          <string>Đơn giá</string>
+         </attribute>
+         <attribute name="horizontalHeaderLabel">
+          <string>Thành tiền</string>
+         </attribute>
+         <attribute name="horizontalHeaderLabel">
+          <string></string>
+         </attribute>
+        </widget>
+       </item>
+
+       <!-- Hàng giảm giá -->
+       <item>
+        <layout class="QHBoxLayout" name="discountRow">
+         <item>
+          <widget class="QLabel" name="lbl_discount">
+           <property name="text">
+            <string>Giảm giá (%):</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cmb_holiday">
+           <property name="maximumWidth">
+            <number>210</number>
+           </property>
+           <item>
+            <property name="text">
+             <string>— Ngày lễ —</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tết Nguyên Đán (10%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>30/4 – 1/5 Lao Động (8%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Quốc Khánh 2/9 (7%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Giáng Sinh 25/12 (5%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Năm Mới 1/1 (5%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Valentine 14/2 (5%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Ngày Phụ Nữ 8/3 (5%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tết Trung Thu (6%)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Khuyến Mãi Đặc Biệt (15%)</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacerDiscount">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="spin_discount">
+           <property name="minimum">
+            <double>0.000000000000000</double>
+           </property>
+           <property name="maximum">
+            <double>100.000000000000000</double>
+           </property>
+           <property name="suffix">
+            <string> %</string>
+           </property>
+           <property name="decimals">
+            <number>1</number>
+           </property>
+           <property name="singleStep">
+            <double>1.000000000000000</double>
+           </property>
+           <property name="maximumWidth">
+            <number>85</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <!-- Tiết kiệm -->
+       <item>
+        <widget class="QLabel" name="lbl_discount_info">
+         <property name="text">
+          <string>Tiết kiệm: 0 đ</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #E74C3C; font-style: italic;</string>
+         </property>
+        </widget>
+       </item>
+
+       <!-- Tổng tiền -->
+       <item>
+        <widget class="QLabel" name="lbl_total">
+         <property name="text">
+          <string>Tổng: 0 đ</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignVCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font-size: 15px; font-weight: bold; color: #E74C3C; padding: 8px; background: #FEF9E7; border-radius: 6px;</string>
+         </property>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+
+    </widget>
+   </item>
+
+   <!-- Nút hành động -->
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <spacer name="spacerBtn">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_save">
+       <property name="text">
+        <string>💾 Lưu đơn hàng</string>
+       </property>
+       <property name="minimumWidth">
+        <number>160</number>
+       </property>
+       <property name="minimumHeight">
+        <number>40</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_cancel">
+       <property name="text">
+        <string>Hủy</string>
+       </property>
+       <property name="minimumWidth">
+        <number>80</number>
+       </property>
+       <property name="minimumHeight">
+        <number>40</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btn_cancel</sender>
+   <signal>clicked()</signal>
+   <receiver>OrderFormDialog</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

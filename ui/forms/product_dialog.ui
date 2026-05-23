@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ProductDialog</class>
+ <widget class="QDialog" name="ProductDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>460</width>
+    <height>480</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Thêm / Sửa Sản Phẩm</string>
+  </property>
+  <property name="minimumWidth">
+   <number>420</number>
+  </property>
+
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="contentsMargins">
+    <number>16</number>
+    <number>16</number>
+    <number>16</number>
+    <number>16</number>
+   </property>
+
+   <!-- Form fields (QFormLayout) -->
+   <item>
+    <layout class="QFormLayout" name="formLayout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+
+     <!-- Mã SP -->
+     <item row="0" column="0">
+      <widget class="QLabel" name="lbl_code">
+       <property name="text">
+        <string>Mã SP *</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QLineEdit" name="txt_code">
+       <property name="placeholderText">
+        <string>VD: SP001</string>
+       </property>
+       <property name="maxLength">
+        <number>20</number>
+       </property>
+      </widget>
+     </item>
+
+     <!-- Tên SP -->
+     <item row="1" column="0">
+      <widget class="QLabel" name="lbl_name">
+       <property name="text">
+        <string>Tên SP *</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLineEdit" name="txt_name">
+       <property name="placeholderText">
+        <string>Nhập tên sản phẩm...</string>
+       </property>
+      </widget>
+     </item>
+
+     <!-- Danh mục -->
+     <item row="2" column="0">
+      <widget class="QLabel" name="lbl_category">
+       <property name="text">
+        <string>Danh mục</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QComboBox" name="cmb_category">
+       <item>
+        <property name="text">
+         <string>Nhà bếp</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Điện gia dụng</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Vệ sinh</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Làm lạnh</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Khác</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+
+     <!-- Đơn vị -->
+     <item row="3" column="0">
+      <widget class="QLabel" name="lbl_unit">
+       <property name="text">
+        <string>Đơn vị</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QLineEdit" name="txt_unit">
+       <property name="text">
+        <string>Cái</string>
+       </property>
+      </widget>
+     </item>
+
+     <!-- Giá nhập -->
+     <item row="4" column="0">
+      <widget class="QLabel" name="lbl_import">
+       <property name="text">
+        <string>Giá nhập</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QDoubleSpinBox" name="spin_import">
+       <property name="maximum">
+        <double>999000000.000000000000000</double>
+       </property>
+       <property name="singleStep">
+        <double>10000.000000000000000</double>
+       </property>
+       <property name="suffix">
+        <string> đ</string>
+       </property>
+      </widget>
+     </item>
+
+     <!-- Giá bán -->
+     <item row="5" column="0">
+      <widget class="QLabel" name="lbl_sell">
+       <property name="text">
+        <string>Giá bán</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="1">
+      <widget class="QDoubleSpinBox" name="spin_sell">
+       <property name="maximum">
+        <double>999000000.000000000000000</double>
+       </property>
+       <property name="singleStep">
+        <double>10000.000000000000000</double>
+       </property>
+       <property name="suffix">
+        <string> đ</string>
+       </property>
+      </widget>
+     </item>
+
+     <!-- Bảo hành -->
+     <item row="6" column="0">
+      <widget class="QLabel" name="lbl_warranty">
+       <property name="text">
+        <string>Bảo hành</string>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="1">
+      <widget class="QSpinBox" name="spin_warranty">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>120</number>
+       </property>
+       <property name="value">
+        <number>12</number>
+       </property>
+       <property name="suffix">
+        <string> tháng</string>
+       </property>
+      </widget>
+     </item>
+
+     <!-- Mô tả -->
+     <item row="7" column="0">
+      <widget class="QLabel" name="lbl_desc">
+       <property name="text">
+        <string>Mô tả</string>
+       </property>
+      </widget>
+     </item>
+     <item row="7" column="1">
+      <widget class="QTextEdit" name="txt_desc">
+       <property name="maximumHeight">
+        <number>80</number>
+       </property>
+       <property name="placeholderText">
+        <string>Nhập mô tả sản phẩm (không bắt buộc)...</string>
+       </property>
+      </widget>
+     </item>
+
+    </layout>
+   </item>
+
+   <!-- Nút Lưu / Hủy -->
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_save">
+       <property name="text">
+        <string>Lưu</string>
+       </property>
+       <property name="minimumWidth">
+        <number>100</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_cancel">
+       <property name="text">
+        <string>Hủy</string>
+       </property>
+       <property name="minimumWidth">
+        <number>80</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btn_cancel</sender>
+   <signal>clicked()</signal>
+   <receiver>ProductDialog</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

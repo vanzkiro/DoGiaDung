@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ImportReceiptDialog</class>
+ <widget class="QDialog" name="ImportReceiptDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>780</width><height>540</height></rect>
+  </property>
+  <property name="windowTitle"><string>Tạo Phiếu Nhập Kho</string></property>
+  <property name="minimumSize"><size><width>760</width><height>520</height></size></property>
+
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="contentsMargins"><number>16</number><number>16</number><number>16</number><number>16</number></property>
+
+   <!-- Nhóm thông tin phiếu -->
+   <item>
+    <widget class="QGroupBox" name="grp_info">
+     <property name="title"><string>Thông tin phiếu nhập</string></property>
+     <layout class="QFormLayout" name="infoForm">
+      <property name="horizontalSpacing"><number>16</number></property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="lbl_supplier">
+        <property name="text"><string>Nhà cung cấp *</string></property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="cmb_supplier">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+          <horstretch>0</horstretch><verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lbl_note">
+        <property name="text"><string>Ghi chú</string></property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="txt_note">
+        <property name="placeholderText"><string>Ghi chú tùy chọn…</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Nhóm thêm mặt hàng -->
+   <item>
+    <widget class="QGroupBox" name="grp_item">
+     <property name="title"><string>Thêm mặt hàng</string></property>
+     <layout class="QHBoxLayout" name="itemRowLayout">
+      <property name="spacing"><number>8</number></property>
+      <item>
+       <widget class="QLabel" name="lbl_product">
+        <property name="text"><string>Sản phẩm:</string></property>
+       </widget>
+      </item>
+      <item>
+       <!-- SearchableComboBox dùng QComboBox editable làm base -->
+       <widget class="QComboBox" name="cmb_product">
+        <property name="editable"><bool>true</bool></property>
+        <property name="minimumWidth"><number>240</number></property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+          <horstretch>3</horstretch><verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_qty">
+        <property name="text"><string>SL:</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="spin_qty">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>9999</number></property>
+        <property name="value"><number>1</number></property>
+        <property name="maximumWidth"><number>72</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_price">
+        <property name="text"><string>Giá nhập:</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="spin_price">
+        <property name="minimum"><double>0.000000000000000</double></property>
+        <property name="maximum"><double>999000000.000000000000000</double></property>
+        <property name="decimals"><number>0</number></property>
+        <property name="suffix"><string> đ</string></property>
+        <property name="maximumWidth"><number>130</number></property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+          <horstretch>2</horstretch><verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_add_item">
+        <property name="text"><string>➕ Thêm</string></property>
+        <property name="styleSheet"><string notr="true">background-color: #27AE60; color: white; font-weight: bold; padding: 5px 14px; border-radius: 5px; border: none;</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Bảng mặt hàng đã thêm -->
+   <item>
+    <widget class="QTableWidget" name="tbl_items">
+     <property name="columnCount"><number>5</number></property>
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <attribute name="horizontalHeaderLabel"><string>Sản phẩm</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Số lượng</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Giá nhập</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Thành tiền</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string></string></attribute>
+     <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+    </widget>
+   </item>
+
+   <!-- Thanh tổng tiền + nút -->
+   <item>
+    <layout class="QHBoxLayout" name="bottomRow">
+     <item>
+      <widget class="QLabel" name="lbl_total">
+       <property name="text"><string>Tổng: 0 đ</string></property>
+       <property name="styleSheet"><string notr="true">font-weight: bold; font-size: 14px;</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacerBottom">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_save">
+       <property name="text"><string>💾 Lưu phiếu nhập</string></property>
+       <property name="styleSheet"><string notr="true">background-color: #27AE60; color: white; font-weight: bold; padding: 7px 18px; border-radius: 5px; border: none;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_cancel">
+       <property name="text"><string>Hủy</string></property>
+       <property name="styleSheet"><string notr="true">background-color: #7F8C8D; color: white; font-weight: bold; padding: 7px 14px; border-radius: 5px; border: none;</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btn_cancel</sender><signal>clicked()</signal>
+   <receiver>ImportReceiptDialog</receiver><slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

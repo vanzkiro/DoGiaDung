@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Quản Lý Đồ Gia Dụng</string>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1160</width>
+    <height>700</height>
+   </size>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="contentsMargins">
+     <number>0</number>
+     <number>0</number>
+     <number>0</number>
+     <number>0</number>
+    </property>
+
+    <!-- Sidebar (212px khi mở, 64px khi thu) -->
+    <item>
+     <widget class="QWidget" name="sidebar">
+      <property name="minimumWidth">
+       <number>64</number>
+      </property>
+      <property name="maximumWidth">
+       <number>212</number>
+      </property>
+     </widget>
+    </item>
+
+    <!-- Vùng nội dung chính (QStackedWidget) -->
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+
+      <!-- Trang 0: Trang Chủ -->
+      <widget class="QWidget" name="pageHome">
+       <layout class="QVBoxLayout" name="homeLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+      <!-- Trang 1: Bán Hàng -->
+      <widget class="QWidget" name="pageSales">
+       <layout class="QVBoxLayout" name="salesLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+      <!-- Trang 2: Sản Phẩm -->
+      <widget class="QWidget" name="pageProducts">
+       <layout class="QVBoxLayout" name="productsLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+      <!-- Trang 3: Kho Hàng -->
+      <widget class="QWidget" name="pageInventory">
+       <layout class="QVBoxLayout" name="inventoryLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+      <!-- Trang 4: Đối Tác -->
+      <widget class="QWidget" name="pagePartners">
+       <layout class="QVBoxLayout" name="partnersLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+      <!-- Trang 5: Hoàn Hàng -->
+      <widget class="QWidget" name="pageReturns">
+       <layout class="QVBoxLayout" name="returnsLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+      <!-- Trang 6: Báo Cáo -->
+      <widget class="QWidget" name="pageReports">
+       <layout class="QVBoxLayout" name="reportsLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+      <!-- Trang 7: Người Dùng -->
+      <widget class="QWidget" name="pageUsers">
+       <layout class="QVBoxLayout" name="usersLayout">
+        <property name="contentsMargins">
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+
+  <widget class="QStatusBar" name="statusbar"/>
+
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

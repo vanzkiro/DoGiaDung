@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ReturnDialog</class>
+ <widget class="QDialog" name="ReturnDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>920</width><height>720</height></rect>
+  </property>
+  <property name="windowTitle"><string>Tạo phiếu hoàn hàng</string></property>
+  <property name="minimumSize"><size><width>860</width><height>680</height></size></property>
+
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing"><number>14</number></property>
+   <property name="contentsMargins"><number>28</number><number>24</number><number>28</number><number>24</number></property>
+
+   <!-- Tiêu đề -->
+   <item>
+    <widget class="QLabel" name="lbl_title">
+     <property name="text"><string>📋  Tạo Phiếu Hoàn Hàng</string></property>
+     <property name="styleSheet"><string notr="true">font-size: 18px; font-weight: bold; color: #2C3E50; padding-bottom: 4px;</string></property>
+    </widget>
+   </item>
+
+   <!-- Bước 1: Tìm đơn hàng -->
+   <item>
+    <widget class="QGroupBox" name="grp_find">
+     <property name="title"><string>Bước 1 — Nhập mã đơn hàng đã thanh toán</string></property>
+     <property name="styleSheet"><string notr="true">QGroupBox { font-weight: bold; }</string></property>
+     <layout class="QHBoxLayout" name="findLayout">
+      <property name="spacing"><number>8</number></property>
+      <item>
+       <widget class="QLabel" name="lbl_order_code">
+        <property name="text"><string>Mã đơn:</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="txt_order_code">
+        <property name="placeholderText"><string>Nhập mã đơn, tên hoặc SĐT khách...</string></property>
+        <property name="minimumHeight"><number>40</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_find">
+        <property name="text"><string>🔍  Tìm đơn</string></property>
+        <property name="minimumHeight"><number>40</number></property>
+        <property name="maximumWidth"><number>120</number></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Nhãn thông tin đơn -->
+   <item>
+    <widget class="QLabel" name="lbl_order_info">
+     <property name="text"><string>—</string></property>
+     <property name="styleSheet"><string notr="true">color: #555; font-size: 13px; padding: 4px 0;</string></property>
+    </widget>
+   </item>
+
+   <!-- Bảng gợi ý đơn hàng (ẩn mặc định) -->
+   <item>
+    <widget class="QTableWidget" name="tbl_suggest">
+     <property name="columnCount"><number>4</number></property>
+     <property name="minimumHeight"><number>130</number></property>
+     <property name="maximumHeight"><number>130</number></property>
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <property name="visible"><bool>false</bool></property>
+     <attribute name="horizontalHeaderLabel"><string>Mã đơn</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Khách hàng</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>SĐT</string></attribute>
+     <attribute name="horizontalHeaderLabel"><string>Tổng tiền</string></attribute>
+     <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+    </widget>
+   </item>
+
+   <!-- Gợi ý double-click (ẩn mặc định) -->
+   <item>
+    <widget class="QLabel" name="lbl_suggest_hint">
+     <property name="text"><string>💡 Double-click để chọn đơn hàng</string></property>
+     <property name="styleSheet"><string notr="true">color: #7F8C8D; font-size: 11px;</string></property>
+     <property name="visible"><bool>false</bool></property>
+    </widget>
+   </item>
+
+   <!-- Bước 2: Chọn sản phẩm và số lượng -->
+   <item>
+    <widget class="QGroupBox" name="grp_items">
+     <property name="title"><string>Bước 2 — Chọn sản phẩm và số lượng hoàn</string></property>
+     <property name="styleSheet"><string notr="true">QGroupBox { font-weight: bold; }</string></property>
+     <layout class="QVBoxLayout" name="itemsLayout">
+      <item>
+       <widget class="QTableWidget" name="tbl_items">
+        <property name="columnCount"><number>5</number></property>
+        <property name="minimumHeight"><number>200</number></property>
+        <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+        <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+        <property name="alternatingRowColors"><bool>true</bool></property>
+        <attribute name="horizontalHeaderLabel"><string>Mã SP</string></attribute>
+        <attribute name="horizontalHeaderLabel"><string>Tên sản phẩm</string></attribute>
+        <attribute name="horizontalHeaderLabel"><string>Đã mua</string></attribute>
+        <attribute name="horizontalHeaderLabel"><string>Đã hoàn</string></attribute>
+        <attribute name="horizontalHeaderLabel"><string>Số lượng hoàn</string></attribute>
+        <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+       </widget>
+      </item>
+      <!-- Tổng tiền hoàn -->
+      <item>
+       <layout class="QHBoxLayout" name="refundRow">
+        <item>
+         <spacer name="spacerRefund">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_refund">
+          <property name="text"><string>Tiền hoàn dự kiến: —</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 15px; font-weight: bold; color: #E74C3C; padding: 8px 16px; background: #FEF9E7; border-radius: 6px; border: 1px solid #F9E79F;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Bước 3: Lý do hoàn hàng -->
+   <item>
+    <widget class="QGroupBox" name="grp_reason">
+     <property name="title"><string>Bước 3 — Lý do hoàn hàng</string></property>
+     <property name="styleSheet"><string notr="true">QGroupBox { font-weight: bold; }</string></property>
+     <layout class="QVBoxLayout" name="reasonLayout">
+      <item>
+       <widget class="QTextEdit" name="txt_reason">
+        <property name="placeholderText"><string>VD: Sản phẩm lỗi, không đúng mẫu mã...</string></property>
+        <property name="minimumHeight"><number>90</number></property>
+        <property name="styleSheet"><string notr="true">font-size: 13px; padding: 4px;</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Nút xác nhận -->
+   <item>
+    <layout class="QHBoxLayout" name="btnRow">
+     <item>
+      <spacer name="spacerBtn">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_cancel">
+       <property name="text"><string>Hủy</string></property>
+       <property name="minimumHeight"><number>42</number></property>
+       <property name="minimumWidth"><number>110</number></property>
+       <property name="maximumWidth"><number>110</number></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_confirm">
+       <property name="text"><string>✅  Xác nhận hoàn hàng</string></property>
+       <property name="minimumHeight"><number>42</number></property>
+       <property name="minimumWidth"><number>200</number></property>
+       <property name="enabled"><bool>false</bool></property>
+       <property name="styleSheet"><string notr="true">font-size: 13px; font-weight: bold; background: #E74C3C; color: white; border-radius: 5px; padding: 0 22px;</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btn_cancel</sender><signal>clicked()</signal>
+   <receiver>ReturnDialog</receiver><slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ReportDashboard</class>
+ <widget class="QWidget" name="ReportDashboard">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Báo Cáo &amp; Phân Tích</string>
+  </property>
+
+  <layout class="QVBoxLayout" name="outerLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="contentsMargins">
+    <number>0</number>
+    <number>0</number>
+    <number>0</number>
+    <number>0</number>
+   </property>
+
+   <!-- Header: lọc ngày + nút xuất Excel -->
+   <item>
+    <widget class="QFrame" name="headerFrame">
+     <property name="minimumHeight">
+      <number>56</number>
+     </property>
+     <property name="maximumHeight">
+      <number>56</number>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background: #F0F4F8; border-bottom: 1px solid #D1D9E0; border-top: none; border-left: none; border-right: none;</string>
+     </property>
+     <layout class="QHBoxLayout" name="headerLayout">
+      <property name="contentsMargins">
+       <number>20</number>
+       <number>0</number>
+       <number>20</number>
+       <number>0</number>
+      </property>
+      <property name="spacing">
+       <number>10</number>
+      </property>
+
+      <item>
+       <widget class="QLabel" name="lbl_header">
+        <property name="text">
+         <string>📊  Báo Cáo &amp; Phân Tích</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #2C3E50; font-size: 15px; font-weight: 700;</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <spacer name="spacerHdr">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+       </spacer>
+      </item>
+
+      <item>
+       <widget class="QLabel" name="lbl_from">
+        <property name="text">
+         <string>Từ ngày:</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #4A5568; font-size: 12px;</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QDateEdit" name="date_from">
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+        <property name="displayFormat">
+         <string>dd/MM/yyyy</string>
+        </property>
+        <property name="minimumHeight">
+         <number>32</number>
+        </property>
+        <property name="maximumHeight">
+         <number>32</number>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QLabel" name="lbl_to">
+        <property name="text">
+         <string>Đến ngày:</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #4A5568; font-size: 12px;</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QDateEdit" name="date_to">
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+        <property name="displayFormat">
+         <string>dd/MM/yyyy</string>
+        </property>
+        <property name="minimumHeight">
+         <number>32</number>
+        </property>
+        <property name="maximumHeight">
+         <number>32</number>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QPushButton" name="btn_excel">
+        <property name="text">
+         <string>📥  Xuất Excel</string>
+        </property>
+        <property name="minimumHeight">
+         <number>32</number>
+        </property>
+        <property name="maximumHeight">
+         <number>32</number>
+        </property>
+        <property name="toolTip">
+         <string>Xuất báo cáo 4 sheet ra file .xlsx</string>
+        </property>
+       </widget>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <!-- Vùng cuộn nội dung chính -->
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <widget class="QWidget" name="scrollContent">
+      <layout class="QVBoxLayout" name="mainLayout">
+       <property name="contentsMargins">
+        <number>20</number>
+        <number>16</number>
+        <number>20</number>
+        <number>16</number>
+       </property>
+       <property name="spacing">
+        <number>14</number>
+       </property>
+
+       <!-- Hàng KPI: 4 thẻ -->
+       <item>
+        <layout class="QHBoxLayout" name="kpiRow">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+
+         <!-- KPI: Doanh thu thuần -->
+         <item>
+          <widget class="QFrame" name="cardRevenue">
+           <property name="styleSheet">
+            <string notr="true">QFrame { background: #EBF5FB; border-left: 4px solid #2980B9; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; border-radius: 10px; }</string>
+           </property>
+           <layout class="QVBoxLayout" name="revenueCardLayout">
+            <property name="contentsMargins">
+             <number>16</number>
+             <number>12</number>
+             <number>16</number>
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_revenue_icon">
+              <property name="text">
+               <string>💰</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight</set>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; border: none; background: transparent;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_revenue">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; font-weight: 800; color: #2980B9; background: transparent; border: none;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_revenue_title">
+              <property name="text">
+               <string>Doanh thu thuần</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 11px; color: #718096; background: transparent; border: none; font-weight: 500;</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- KPI: Tiền hoàn trả -->
+         <item>
+          <widget class="QFrame" name="cardRefund">
+           <property name="styleSheet">
+            <string notr="true">QFrame { background: #FDEDEC; border-left: 4px solid #E74C3C; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; border-radius: 10px; }</string>
+           </property>
+           <layout class="QVBoxLayout" name="refundCardLayout">
+            <property name="contentsMargins">
+             <number>16</number>
+             <number>12</number>
+             <number>16</number>
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_refund_icon">
+              <property name="text">
+               <string>↩️</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight</set>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; border: none; background: transparent;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_refund">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; font-weight: 800; color: #E74C3C; background: transparent; border: none;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_refund_title">
+              <property name="text">
+               <string>Tiền hoàn trả</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 11px; color: #718096; background: transparent; border: none; font-weight: 500;</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- KPI: Chi phí nhập -->
+         <item>
+          <widget class="QFrame" name="cardCost">
+           <property name="styleSheet">
+            <string notr="true">QFrame { background: #FEF9E7; border-left: 4px solid #E67E22; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; border-radius: 10px; }</string>
+           </property>
+           <layout class="QVBoxLayout" name="costCardLayout">
+            <property name="contentsMargins">
+             <number>16</number>
+             <number>12</number>
+             <number>16</number>
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_cost_icon">
+              <property name="text">
+               <string>🏷️</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight</set>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; border: none; background: transparent;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_cost">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; font-weight: 800; color: #E67E22; background: transparent; border: none;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_cost_title">
+              <property name="text">
+               <string>Chi phí nhập</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 11px; color: #718096; background: transparent; border: none; font-weight: 500;</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- KPI: Lợi nhuận -->
+         <item>
+          <widget class="QFrame" name="cardProfit">
+           <property name="styleSheet">
+            <string notr="true">QFrame { background: #EAFAF1; border-left: 4px solid #27AE60; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; border-radius: 10px; }</string>
+           </property>
+           <layout class="QVBoxLayout" name="profitCardLayout">
+            <property name="contentsMargins">
+             <number>16</number>
+             <number>12</number>
+             <number>16</number>
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_profit_icon">
+              <property name="text">
+               <string>📈</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight</set>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; border: none; background: transparent;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_profit">
+              <property name="text">
+               <string>—</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 20px; font-weight: 800; color: #27AE60; background: transparent; border: none;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_profit_title">
+              <property name="text">
+               <string>Lợi nhuận</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 11px; color: #718096; background: transparent; border: none; font-weight: 500;</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+        </layout>
+       </item>
+
+       <!-- Biểu đồ doanh thu theo ngày (full width) -->
+       <item>
+        <widget class="QFrame" name="chartPanel">
+         <property name="minimumHeight">
+          <number>220</number>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QFrame { background: white; border-radius: 12px; border: 1px solid #E2E8F0; }</string>
+         </property>
+         <layout class="QVBoxLayout" name="chartPanelLayout">
+          <property name="contentsMargins">
+           <number>16</number>
+           <number>12</number>
+           <number>16</number>
+           <number>12</number>
+          </property>
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_chart_title">
+            <property name="text">
+             <string>📉  Doanh thu theo ngày</string>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">font-size: 13px; font-weight: 700; color: #2D3748; border: none; background: transparent;</string>
+            </property>
+           </widget>
+          </item>
+          <!-- chartContainer: matplotlib canvas được nhúng vào đây bằng code -->
+          <item>
+           <widget class="QWidget" name="chartContainer">
+            <property name="minimumHeight">
+             <number>180</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Hàng 3: Top sản phẩm + Biểu đồ bar -->
+       <item>
+        <layout class="QHBoxLayout" name="row3">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+
+         <!-- Panel top sản phẩm -->
+         <item>
+          <widget class="QFrame" name="topPanel">
+           <property name="styleSheet">
+            <string notr="true">QFrame { background: white; border-radius: 12px; border: 1px solid #E2E8F0; }</string>
+           </property>
+           <layout class="QVBoxLayout" name="topPanelLayout">
+            <property name="contentsMargins">
+             <number>16</number>
+             <number>12</number>
+             <number>16</number>
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_top_title">
+              <property name="text">
+               <string>🏆  Top 10 Sản Phẩm Bán Chạy</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 13px; font-weight: 700; color: #2D3748; border: none; background: transparent;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="topSep">
+              <property name="frameShape">
+               <enum>QFrame::HLine</enum>
+              </property>
+              <property name="maximumHeight">
+               <number>1</number>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background: #EDF2F7; border: none;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tbl_top_products">
+              <property name="columnCount">
+               <number>4</number>
+              </property>
+              <property name="editTriggers">
+               <set>QAbstractItemView::NoEditTriggers</set>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <attribute name="horizontalHeaderLabel">
+               <string>Mã SP</string>
+              </attribute>
+              <attribute name="horizontalHeaderLabel">
+               <string>Tên sản phẩm</string>
+              </attribute>
+              <attribute name="horizontalHeaderLabel">
+               <string>SL bán</string>
+              </attribute>
+              <attribute name="horizontalHeaderLabel">
+               <string>Doanh thu</string>
+              </attribute>
+              <attribute name="verticalHeaderVisible">
+               <bool>false</bool>
+              </attribute>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Panel biểu đồ bar -->
+         <item>
+          <widget class="QFrame" name="barPanel">
+           <property name="styleSheet">
+            <string notr="true">QFrame { background: white; border-radius: 12px; border: 1px solid #E2E8F0; }</string>
+           </property>
+           <layout class="QVBoxLayout" name="barPanelLayout">
+            <property name="contentsMargins">
+             <number>16</number>
+             <number>12</number>
+             <number>16</number>
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_bar_title">
+              <property name="text">
+               <string>📊  Biểu đồ top sản phẩm</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">font-size: 13px; font-weight: 700; color: #2D3748; border: none; background: transparent;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="barSep">
+              <property name="frameShape">
+               <enum>QFrame::HLine</enum>
+              </property>
+              <property name="maximumHeight">
+               <number>1</number>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background: #EDF2F7; border: none;</string>
+              </property>
+             </widget>
+            </item>
+            <!-- barContainer: matplotlib canvas được nhúng vào đây bằng code -->
+            <item>
+             <widget class="QWidget" name="barContainer">
+              <property name="minimumHeight">
+               <number>200</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+        </layout>
+       </item>
+
+      </layout>
+     </widget>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

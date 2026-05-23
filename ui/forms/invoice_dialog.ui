@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>InvoiceDialog</class>
+ <widget class="QDialog" name="InvoiceDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>820</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle"><string>Hóa Đơn</string></property>
+  <property name="minimumSize"><size><width>600</width><height>500</height></size></property>
+
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing"><number>8</number></property>
+   <property name="contentsMargins"><number>12</number><number>12</number><number>12</number><number>12</number></property>
+
+   <!-- Preview hóa đơn (QTextBrowser hiển thị HTML) -->
+   <item>
+    <widget class="QTextBrowser" name="browser">
+     <property name="openLinks"><bool>false</bool></property>
+    </widget>
+   </item>
+
+   <!-- Thanh nút -->
+   <item>
+    <layout class="QHBoxLayout" name="btnBar">
+     <property name="spacing"><number>8</number></property>
+     <item>
+      <spacer name="spacerBtn">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_export">
+       <property name="text"><string>📄  Xuất PDF</string></property>
+       <property name="minimumHeight"><number>36</number></property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton { background: #2980B9; color: white; font-weight: bold;
+          padding: 0 18px; border-radius: 5px; border: none; font-size: 13px; }
+        QPushButton:hover { background: #3498DB; }</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_print">
+       <property name="text"><string>🖨️  In máy in</string></property>
+       <property name="minimumHeight"><number>36</number></property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton { background: #27AE60; color: white; font-weight: bold;
+          padding: 0 18px; border-radius: 5px; border: none; font-size: 13px; }
+        QPushButton:hover { background: #2ECC71; }</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_close">
+       <property name="text"><string>Đóng</string></property>
+       <property name="minimumHeight"><number>36</number></property>
+       <property name="minimumWidth"><number>80</number></property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton { padding: 0 18px; border: 1px solid #BDC3C7;
+          border-radius: 5px; font-size: 13px; }
+        QPushButton:hover { background: #ECF0F1; }</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btn_close</sender><signal>clicked()</signal>
+   <receiver>InvoiceDialog</receiver><slot>accept()</slot>
+  </connection>
+ </connections>
+</ui>

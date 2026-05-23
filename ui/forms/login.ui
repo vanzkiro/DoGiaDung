@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginDialog</class>
+ <widget class="QDialog" name="LoginDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>420</width>
+    <height>380</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Đăng Nhập — Quản Lý Đồ Gia Dụng</string>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>420</width>
+    <height>380</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>420</width>
+    <height>380</height>
+   </size>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>16</number>
+   </property>
+   <property name="contentsMargins">
+    <number>50</number>
+    <number>40</number>
+    <number>50</number>
+    <number>40</number>
+   </property>
+
+   <!-- Logo emoji -->
+   <item>
+    <widget class="QLabel" name="lbl_logo">
+     <property name="text">
+      <string>🏠</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Tên ứng dụng -->
+   <item>
+    <widget class="QLabel" name="lbl_title">
+     <property name="text">
+      <string>Quản Lý Đồ Gia Dụng</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 20px; font-weight: 700; color: #1E2937;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Phiên bản -->
+   <item>
+    <widget class="QLabel" name="lbl_version">
+     <property name="text">
+      <string>Phiên bản 1.0</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #64748B; font-size: 12px;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Spacer -->
+   <item>
+    <spacer name="spacerTop">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+
+   <!-- Ô nhập tên đăng nhập -->
+   <item>
+    <widget class="QLineEdit" name="txt_username">
+     <property name="placeholderText">
+      <string>👤 Tên đăng nhập</string>
+     </property>
+     <property name="minimumHeight">
+      <number>48</number>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Ô nhập mật khẩu -->
+   <item>
+    <widget class="QLineEdit" name="txt_password">
+     <property name="placeholderText">
+      <string>🔒 Mật khẩu</string>
+     </property>
+     <property name="echoMode">
+      <enum>QLineEdit::Password</enum>
+     </property>
+     <property name="minimumHeight">
+      <number>48</number>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Nhãn lỗi -->
+   <item>
+    <widget class="QLabel" name="lbl_error">
+     <property name="text">
+      <string/>
+     </property>
+     <property name="objectName">
+      <string>error</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: #EF4444; font-size: 13px;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Nút đăng nhập -->
+   <item>
+    <widget class="QPushButton" name="btn_login">
+     <property name="text">
+      <string>Đăng Nhập</string>
+     </property>
+     <property name="objectName">
+      <string>LoginBtn</string>
+     </property>
+     <property name="minimumHeight">
+      <number>50</number>
+     </property>
+     <property name="default">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
